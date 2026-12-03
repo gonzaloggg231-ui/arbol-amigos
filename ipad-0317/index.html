@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#ffffff"><title>Christmas Friends Tree — Pink iPad</title>
+<link rel="stylesheet" href="app.css?v=20261203-0317">
+</head>
+<body>
+<div id="viewport"><main id="app" aria-label="Christmas friends tree for iPad">
+ <section id="home" aria-label="Home">
+  <div class="bell-mask"></div><button id="mini-tree" aria-label="Open Christmas tree" aria-expanded="false"><img src="assets/tree.png" alt="Christmas tree"></button>
+  <div id="friends" aria-label="Friends; swipe to see more"></div>
+  <div id="tree-layer" hidden><button id="close-tree" aria-label="Close Christmas tree">×</button><div id="tree"><img class="pine" src="assets/tree.png" alt="Christmas tree"><div id="slots"></div><div id="sparkles" aria-hidden="true"></div></div></div>
+ </section>
+ <section id="lobby" aria-label="Avatar Marketplace" hidden>
+  <img class="status-left" src="assets/status-left.png" alt="">
+  <div class="mode-switch"><button data-mode="market" class="active">Marketplace</button><button data-mode="custom">Customize</button></div>
+  <button id="search-button" aria-label="Search Marketplace"><img src="assets/search.png" alt=""></button>
+  <div id="search-panel" hidden><input id="search" type="search" placeholder="Search Marketplace" aria-label="Search items"></div>
+  <div id="categories" aria-label="Categories"></div><button id="filters-button" aria-label="Sort items"><img src="assets/filters.png" alt=""></button>
+  <div id="catalog" tabindex="0" aria-label="Scrollable catalog"></div>
+  <div id="stage"><video id="avatar" src="assets/idle.mp4" poster="assets/stage-idle.png" muted loop playsinline preload="auto" aria-label="Avatar animation"></video></div>
+  <button id="balance" aria-label="Project balance: 132 Robux"><img src="assets/robux.png" alt=""><strong>132</strong></button>
+  <button id="reset-preview" class="stage-hit" aria-label="Reset avatar preview"></button>
+  <button id="avatar-customize" class="stage-hit" aria-label="Customize avatar"></button>
+  <button id="focus-avatar" class="stage-hit" aria-label="Focus avatar"></button>
+  <div id="buy-bar" hidden><button id="buy-main"></button><button id="buy-more" aria-label="Item details">⋯</button></div>
+ </section>
+ <nav id="nav" aria-label="Main navigation"><button data-page="home" aria-label="Home"></button><button data-page="moments" aria-label="Moments"></button><button data-page="chat" aria-label="Chat"></button><button data-page="lobby" aria-label="Me"></button><button data-page="more" aria-label="More"></button></nav>
+ <section id="extra" hidden><header><button id="extra-back" aria-label="Back">‹</button><h1></h1></header><div id="extra-content"></div></section>
+ <div id="modal-layer" hidden><section id="modal" role="dialog" aria-modal="true" aria-labelledby="modal-title"><header><h2 id="modal-title"></h2><button id="modal-close" aria-label="Close dialog">×</button></header><div id="modal-body"></div><button id="modal-action"></button><div id="plus"><img class="plus-icon" src="assets/plus-icon.png" alt=""><span>Get 10% off with Roblox Plus</span><span class="new">New</span></div></section></div>
+ <div id="toast" role="status" hidden><img src="assets/roblox-icon.png" alt=""><strong>Purchased!</strong></div>
+ <span id="status" aria-live="polite"></span>
+</main></div>
+<script src="assets/data.js"></script><script src="app.js?v=20261203-0317"></script>
+</body></html>
