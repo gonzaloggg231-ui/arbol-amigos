@@ -95,7 +95,7 @@ const plusPuzzle=(()=>{
           if(Math.hypot(e.clientX-drag.x,e.clientY-drag.y)<5)return;
           drag.ghost=button.firstElementChild.cloneNode(true);drag.ghost.classList.add('ghost');
           drag.ghost.style.width=(board.getBoundingClientRect().width/cols*1.36)+'px';
-          host.closest('dialog').append(drag.ghost);
+          document.body.append(drag.ghost);
         }
         Object.assign(drag.ghost.style,{left:e.clientX+'px',top:e.clientY+'px'});
       };

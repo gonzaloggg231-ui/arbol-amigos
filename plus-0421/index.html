@@ -4,7 +4,7 @@
   <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
   <title>Plus Days · Puzzle</title>
   <link rel="icon" href="media/icon.png"><link rel="apple-touch-icon" href="media/icon.png">
-  <link rel="stylesheet" href="style.css?v=accessories-1">
+  <link rel="stylesheet" href="style.css?v=market-dock">
 </head>
 <body>
 <main id="ipad">
@@ -24,7 +24,7 @@
     <div class="shop-balance"><img src="media/coin.webp" alt=""><b data-balance>33</b><span>⤴ Send</span></div>
   </section>
   <section id="market" hidden aria-label="Avatar Marketplace">
-    <div id="catalog"><button id="drops" aria-label="Play the Plus Days accessory puzzle"><span>Play puzzle <b aria-hidden="true">›</b></span></button>
+    <div id="catalog"><div id="card-dock" hidden></div><button id="drops" aria-label="Play the Plus Days accessory puzzle"><span>Play puzzle <b aria-hidden="true">›</b></span></button>
       <div id="catalog-items"><button id="emote" aria-label="Try Jamal Brazil Groove" aria-pressed="false"></button></div>
     </div>
     <img id="motion" src="media/idle.webp" alt="Avatar in a Christmas gaming room">
@@ -34,6 +34,7 @@
   </section>
   <div id="notice" role="status" hidden></div>
 </main>
+<div id="mobile-dock" hidden></div>
 <dialog id="modal" aria-labelledby="heading">
   <article>
     <button id="close" aria-label="Close">×</button>
@@ -45,5 +46,5 @@
     </div>
   </article>
 </dialog>
-<script src="puzzle.js?v=accessories-1"></script><script src="app.js?v=accessories-1"></script>
+<script src="puzzle.js?v=market-dock"></script><script src="app.js?v=market-dock"></script>
 </body></html>

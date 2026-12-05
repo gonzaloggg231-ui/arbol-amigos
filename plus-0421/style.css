@@ -106,3 +106,53 @@ dialog[data-view="buy"] #footer button{left:4%;bottom:6%;width:92%;height:16%;mi
 .price-info{position:absolute;right:6%;bottom:44%;background:white;font-size:13px;border:1px solid #dedee4;border-radius:6px;padding:7px}
 @media(max-width:520px){.body{padding:17px}.puzzle-area{grid-template-columns:1fr}.tray{grid-template-columns:repeat(6,1fr)}.puzzle-area{gap:12px}h1{font-size:21px}}
 @media(max-height:480px) and (orientation:landscape){dialog{width:min(500px,90vw)}#hero{height:75px}.body{padding:12px 18px}.benefits li{padding:2px 0}dialog[data-view="puzzle"]{width:min(520px,88vw)}h1{font-size:20px}}
+
+/* The entry card occupies 912 × 1112 pixels in the 2266 × 1488 recording. */
+#modal[data-view="offer"]{
+  position:fixed;inset:var(--offer-top) auto auto var(--offer-left);margin:0;
+  width:342.101px;height:417px;max-width:none;max-height:none;overflow:hidden;
+  transform-origin:top left;transform:scale(var(--scene-scale));border-radius:11px;box-shadow:none;
+  background:#f6f5f7 url(media/entry-offer.webp) center/100% 100% no-repeat
+}
+#modal[data-view="offer"] article{height:100%}
+#modal[data-view="offer"] :is(h1,#description,.benefits li:not(:last-child)){
+  position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)
+}
+#modal[data-view="offer"] .body,#modal[data-view="offer"] #footer{padding:0;margin:0}
+#modal[data-view="offer"] .benefits li:last-child{
+  position:absolute;left:37px;right:9px;top:311px;height:21px;padding:0;display:flex;align-items:center;
+  color:#46474d;background:#f6f5f7;font:500 10.5px Builder
+}
+#modal[data-view="offer"] #close,#modal[data-view="offer"] #footer button{
+  position:absolute;color:transparent;background:transparent;border-radius:5px
+}
+#modal[data-view="offer"] #close{top:12px;right:11px;width:38px;height:37px}
+#modal[data-view="offer"] #footer button{left:14px;right:14px;top:335px;min-height:0;height:34px}
+#modal[data-view="offer"] #footer::after{
+  content:"Your demo balance updates when you claim the reward.";
+  position:absolute;left:14px;right:10px;top:374px;height:33px;box-sizing:border-box;
+  background:#f6f5f7;color:#575962;font:500 9px/13px Builder;padding-top:3px
+}
+
+#card-dock{padding:7px 11px 5px}
+#modal.docked{
+  position:relative;inset:auto;margin:0;width:100%;max-width:none;max-height:none;
+  border-radius:10px;box-shadow:none;overflow:visible
+}
+.docked .body{padding:13px 15px 10px}
+.docked h1{font-size:17px;margin:0 28px 5px 0}
+.docked #description{font-size:11.5px;margin-bottom:9px}
+.docked #close{right:9px;top:8px;width:26px;height:26px;font-size:18px}
+.docked .puzzle-area{grid-template-columns:2.25fr 1fr;gap:13px}
+.docked .tray{grid-template-columns:repeat(2,1fr);gap:5px}
+.docked #progress{font-size:11px;min-height:15px;margin-top:8px}
+.docked #footer:empty{display:none}
+#modal.docked[data-view="reward"]{background:#f5f5f8;overflow:hidden}
+.docked[data-view="reward"] article{display:grid;grid-template-columns:1.05fr 1fr;align-items:center;min-height:180px}
+#modal.docked[data-view="reward"] #hero{height:100%;background-size:contain}
+.docked[data-view="reward"] .gain{font-size:19px}
+.docked[data-view="reward"] #footer button{font-size:13px;min-height:33px}
+.mobile-puzzle #ipad{top:0!important}
+#mobile-dock{position:absolute;inset:var(--scene-height) 0 0;padding:10px 8px;overflow:auto;background:white}
+#mobile-dock .puzzle-area{grid-template-columns:1fr}
+#mobile-dock .tray{grid-template-columns:repeat(6,1fr)}

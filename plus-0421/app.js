@@ -3,12 +3,21 @@ const $=id=>document.getElementById(id);
 const pages=['launch','home','shop','market'],modal=$('modal');
 let page='launch',previous='home',active=false,claimed=false,owned=false,trying=false,balance=33;
 let noticeTimer=0;
+const mobileDock=matchMedia('(max-width:600px) and (orientation:portrait)');
 function resize(){
   const scale=Math.min(innerWidth/850,innerHeight/558);
-  Object.assign($('ipad').style,{left:(innerWidth-850*scale)/2+'px',top:(innerHeight-558*scale)/2+'px',transform:'scale('+scale+')'});
+  const left=(innerWidth-850*scale)/2,top=(innerHeight-558*scale)/2;
+  Object.assign($('ipad').style,{left:left+'px',top:top+'px',transform:'scale('+scale+')'});
+  const css=document.documentElement.style;
+  css.setProperty('--scene-scale',scale);
+  css.setProperty('--offer-left',(left+677/2266*850*scale)+'px');
+  css.setProperty('--offer-top',(top+179/1488*558*scale)+'px');
+  css.setProperty('--scene-height',558*scale+'px');
+  if(modal.open&&modal.classList.contains('docked'))placePanel(true);
 }
 addEventListener('resize',resize);resize();
 function show(name){
+  if(page==='market'&&name!=='market'&&modal.classList.contains('docked'))closeDialog();
   if(name==='shop')previous=page;
   pages.forEach(id=>{$(id).hidden=id!==name});page=name;
 }
@@ -20,17 +29,41 @@ function toast(message){
   clearTimeout(noticeTimer);$('notice').textContent=message;$('notice').hidden=false;
   noticeTimer=setTimeout(()=>{$('notice').hidden=true},1800);
 }
-function closeDialog(){plusPuzzle.close();if(modal.open)modal.close()}
+function undock(){
+  document.body.append(modal);modal.classList.remove('docked');
+  $('drops').hidden=false;$('card-dock').hidden=true;$('mobile-dock').hidden=true;
+  document.body.classList.remove('mobile-puzzle');
+}
+function closeDialog(){
+  plusPuzzle.close();if(modal.open)modal.close();
+  if(modal.classList.contains('docked')){undock();$('drops').focus({preventScroll:true})}
+}
+function placePanel(dock){
+  const host=dock?$(mobileDock.matches?'mobile-dock':'card-dock'):document.body;
+  if(modal.parentElement!==host){
+    if(modal.open)modal.close();
+    if(modal.classList.contains('docked'))undock();
+    if(dock){
+      host.hidden=false;host.append(modal);modal.classList.add('docked');
+      $('drops').hidden=host===$('card-dock');
+      document.body.classList.toggle('mobile-puzzle',host===$('mobile-dock'));
+    }
+  }
+  if(!modal.open){if(dock)modal.show();else modal.showModal()}
+}
 $('close').onclick=closeDialog;
 modal.addEventListener('close',()=>{if(!modal.open)plusPuzzle.close()});
 modal.addEventListener('cancel',()=>plusPuzzle.close());
+document.addEventListener('keydown',e=>{
+  if(e.key==='Escape'&&modal.open&&modal.classList.contains('docked')){e.preventDefault();closeDialog()}
+});
 function panel(view,title,description,hero){
   plusPuzzle.close();modal.dataset.view=view;
   $('heading').textContent=title;$('description').textContent=description;
   $('description').hidden=!description;$('hero').hidden=!hero;
   if(hero)$('hero').style.backgroundImage='url(media/'+hero+'.webp)';
   $('extra').replaceChildren();$('footer').replaceChildren();
-  if(!modal.open)modal.showModal();
+  placePanel(page==='market'&&(view==='puzzle'||view==='reward'));
   modal.scrollTop=0;
 }
 function action(label,callback,primary=true){
@@ -40,7 +73,7 @@ function action(label,callback,primary=true){
 }
 function plus(){
   if(!active){
-    panel('offer','Plus is free for Plus Days!','Customize your look, explore Plus benefits, and play the daily puzzle.','offer-art');
+    panel('offer','Plus is free for Plus Days!','Customize your look, explore Plus benefits, and play the daily puzzle.');
     $('extra').innerHTML='<ul class="benefits"><li>Customize themes, frames, and more</li><li>10% off items and avatars</li><li>Complete the Plus puzzle for 500 demo Robux</li></ul>';
     action('Try Plus for free',()=>{active=true;plus()});return;
   }
@@ -53,7 +86,7 @@ function puzzle(){
   if(!active){plus();return}
   show('market');$('catalog').scrollTop=0;
   if(plusPuzzle.finished){reward();return}
-  panel('puzzle','Plus Days accessory puzzle','Match the two halves of each accessory. Drag a piece, or tap it and then its spot.');
+  panel('puzzle','Plus Days accessory puzzle','Drag each piece into place, or tap a piece and its spot.');
   plusPuzzle.mount($('extra'),reward);
 }
 function reward(){
