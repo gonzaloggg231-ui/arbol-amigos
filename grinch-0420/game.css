@@ -1,0 +1,33 @@
+@font-face{font-family:Builder;src:url(Medium.woff2);font-weight:500}@font-face{font-family:Builder;src:url(Bold.woff2);font-weight:700}
+*{box-sizing:border-box}html,body{width:100%;height:100%;overflow:hidden;margin:0;background:#101013;color:#f8f8fa;font:500 20px Builder,Arial,sans-serif}#device{position:absolute;left:50%;top:50%;width:1133px;height:744px;overflow:hidden;isolation:isolate;background:#131316;touch-action:manipulation}section{position:absolute;inset:0;background-size:1133px 744px}#home{background-image:url(home.png)}#avatar{background-image:url(avatar.png)}button{color:inherit;font:inherit;border:0;cursor:pointer;padding:0;background:transparent;-webkit-tap-highlight-color:transparent}button:focus-visible{outline:2px solid #ecf3dc;outline-offset:-3px;border-radius:10px}.hit{position:absolute}#openAvatar{left:2px;top:212px;width:59px;height:68px}#homeShop{left:966px;top:36px;width:50px;height:48px}#avatarHome{left:0;top:35px;width:62px;height:60px}#avatarWallet{right:24px;top:87px;width:89px;height:47px;border-radius:30px}
+#shop{background:#131315}#scroll{position:absolute;inset:0;overflow:auto;overscroll-behavior:contain;scrollbar-width:none;touch-action:pan-y}#scroll::-webkit-scrollbar{display:none}#content{position:relative;background:url(store.png) top left/1133px auto no-repeat}#status{position:absolute;top:0;left:0;width:1133px;height:32px;pointer-events:none}#closeShop{left:19px;top:40px;width:44px;height:45px;background:url(close.png) 4px 4px/32px 32.5px no-repeat}
+.package{position:absolute;left:190px;width:751px;height:56px;border-radius:8px;text-align:left}.package.picked{box-shadow:inset 3px 0 #a7cf60,0 0 20px #96d05820}
+#fx{position:absolute;inset:0;pointer-events:none;overflow:hidden}#actor{position:absolute;top:0;left:0;width:104px;height:126px;transform-origin:50% 99%;will-change:transform}#actor .figure{position:absolute;inset:0;transform-origin:50% 95%}#face{position:absolute;left:8px;top:0;width:88px;height:101px;object-fit:contain;filter:drop-shadow(0 1px 1.5px #0008)}
+.sack{position:absolute;bottom:0;left:8px;width:88px;height:51px;border-radius:33% 29% 34% 38% / 44% 44% 36% 45%;background:radial-gradient(ellipse at 30% 30%,#eb5146 0,transparent 48%),repeating-linear-gradient(93deg,transparent 0 7px,#670d1c38 10px,transparent 15px),linear-gradient(115deg,#8b1a2f,#c6323c 46%,#711426 91%);box-shadow:inset -3px -4px 6px #480f2699,0 3px 4px #08070a62}.sack:before{content:"";position:absolute;left:8%;top:-3px;width:82%;height:9px;border-radius:50%;border-bottom:3px solid #edbc67;background:linear-gradient(#581621,#a82d39)}.sack:after{content:"";position:absolute;right:5px;top:4px;width:21px;height:9px;border:2px solid #ce9c53;border-radius:60%;transform:rotate(22deg)}
+#shadow{position:absolute;width:62px;height:9px;border-radius:50%;background:#0007;filter:blur(3px)}#haul{position:absolute;top:26%;left:83%;font:700 22px Builder;white-space:nowrap;color:#fff1ac;text-shadow:0 1px 4px #150908,1px 1px 2px black}
+.loot{position:absolute;width:18px;height:18px;filter:drop-shadow(0 0 4px #efc14c);will-change:transform}
+#announce{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}[hidden]{display:none!important}
+ 
+
+#face{transform:scaleX(-1);transform-origin:50% 83%}
+@keyframes head-tilt {
+  0%,100% {transform:rotate(calc(-1 * var(--head-angle))) scaleX(-1)}
+  50% {transform:rotate(var(--head-angle)) scaleX(-1)}
+}
+#shop:not([hidden]) #face {--head-angle:3deg;animation:head-tilt 3.2s ease-in-out infinite}
+@media (prefers-reduced-motion: reduce) {
+  #shop:not([hidden]) #face {--head-angle:1.5deg}
+}
+.sack{transform-origin:50% 95%}
+#movingStage{position:absolute;left:780px;top:0;width:353px;height:719px;overflow:hidden;background:url(empty-stage.webp) center/100% 100%}
+#avatarShadow{position:absolute;left:170px;top:593px;width:162px;height:26px;border-radius:50%;background:#211b21;filter:blur(9px);opacity:.6;transform:translateX(-50%)}
+#avatarView{position:absolute;left:36px;top:219px;width:268px;height:408px;pointer-events:none}
+#moveAvatar{position:absolute;left:780px;top:175px;width:353px;height:487px;touch-action:none;cursor:grab;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent}
+#moveAvatar:focus-visible{outline:2px solid #ecf3dc;outline-offset:-3px;border-radius:10px}
+#actor{pointer-events:auto;touch-action:none;cursor:grab;user-select:none;-webkit-user-select:none}
+#actor *{pointer-events:none}
+#actor.held,#moveAvatar.held{cursor:grabbing}
+.package.drop-target{box-shadow:inset 0 0 0 2px #b6d768;background:#c6de7317}
+
+.sack-name {position:absolute;inset:0;width:100%;height:100%;fill:#fff4df;font:700 12px Builder,sans-serif;text-shadow:0 1px 2px #4d0d1b;pointer-events:none}
+.roblox-entry{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;display:block;pointer-events:auto}

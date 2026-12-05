@@ -1,0 +1,83 @@
+html, body, #device, #shop {background:white;color:#191a1d}
+#launcher {background-image:url(launcher.png)}
+#launch {left:449px;top:373px;width:96px;height:102px}
+#shopWallet {
+ right:16px;top:47px;height:59px;min-width:0;width:max-content;
+ box-sizing:border-box;border:0;border-image:none;display:flex;align-items:stretch;
+ background:#f6f5f7;border-radius:30px;overflow:hidden;
+}
+#shopWallet::before,#shopWallet::after {content:"";display:block;background-size:100% 100%}
+#shopWallet::before {width:47px;background-image:url(wallet-start.png)}
+#shopWallet::after {width:101.5px;background-image:url(wallet-end.png)}
+#shopWallet .personal {
+ padding:0 1px;min-width:52.5px;justify-content:center;background:url(wallet-fill.png) repeat-x;
+ background-size:1px 100%;color:#1b1c20;font:700 24px/1 Builder,sans-serif
+}
+#shopWallet .personal b {transform:none}
+#shopWallet[data-amount="447"] .personal {
+ background-image:url(wallet-original.png);background-position:-47px 0;background-size:201px 59px
+}
+#shopWallet[data-amount="447"] .personal b {visibility:hidden}
+#closeShop {left:18px;top:40px;width:44px;height:44px;background:url(close.png) center/100% 100%}
+.package .amount {background:white;color:#17181a}
+#avatarWallet {right:28px;top:88px;height:44px;width:auto;min-width:77px;padding:0 14px;background:white;z-index:5}
+#avatarWallet .personal {color:#191a1d}
+#avatarWallet .personal img {width:16.5px;height:17px}
+#marketStage {position:absolute;left:780px;top:0;width:353px;height:719px;background-size:100% 100%}
+#danceView {position:absolute;left:780px;top:210px;width:353px;height:437px;pointer-events:none}
+#danceView,#movingStage {clip-path:polygon(76px 0,100% 0,100% 100%,0 100%,0 62px,76px 62px)}
+#movingStage {left:780px;top:210px;width:353px;height:420px;background:none}
+#avatarShadow {display:none}
+#avatarView {inset:0;width:353px;height:420px}
+#turnedBreath {position:absolute;inset:0;width:353px;height:420px;pointer-events:none;animation:turned-idle 3.7s ease-in-out infinite alternate}
+@keyframes turned-idle {from{opacity:0}to{opacity:1}}
+#moveAvatar {height:470px}
+#itemCards button {position:absolute;border-radius:8px;background-size:100% 100%;touch-action:manipulation}
+#itemCards .details {height:25px;border-radius:4px}
+#actionBar {position:absolute;left:780px;top:647px;width:353px;height:72px;background-size:100% 100%}
+#marketAction {left:20px;top:15px;width:258px;height:41px}
+#marketMore {right:20px;top:15px;width:44px;height:41px}
+#actionBar[data-mode="owned"] #marketAction {width:313px}
+#customizeLink {left:429px;top:39px;width:78px;height:41px}
+#purchaseShade {position:absolute;inset:0;z-index:12;background:rgba(20,18,22,.57)}
+#purchasePanel {position:absolute;left:326px;width:481px;border-radius:16px;background-size:100% 100%}
+#purchasePanel.emote {top:239px;height:273px;background-image:url(emote-dialog.png)}
+#purchasePanel.room {top:220px;height:312px;background-image:url(room-dialog.png)}
+#purchaseClose {right:16px;top:16px;width:40px;height:40px}
+#purchaseBuy {bottom:20px;left:20px;width:440px;height:40px}
+#saving {top:157px;left:20px;width:440px;height:34px}
+#wear {left:20px;top:207px;width:164px;height:29px}
+#wear[aria-checked=false]::before {content:"";position:absolute;left:1px;top:6px;border:1px solid #999;border-radius:4px;width:13px;height:13px;background:#fafafa}
+.savings-note {background:white;border:1px solid #ddd;border-radius:7px;padding:6px 12px;position:absolute;z-index:2;font:500 13px Builder}
+#purchasePanel .savings-note {left:20px;top:188px}
+#checkout {position:absolute;left:780px;top:32px;width:353px;height:687px;background:white url(checkout.png) center/100% 100%;z-index:7}
+#checkoutBack {top:10px;left:16px;width:44px;height:44px}
+#checkoutLines {position:absolute;left:14px;right:14px;top:72px;height:213px;background:white}
+.checkout-row {position:relative;height:96px;background-image:url(checkout.png);background-size:353px 687px;background-repeat:no-repeat}
+.checkout-row.room {background-position:-14px -72px}
+.checkout-row.emote {background-position:-14px -168px}
+.checkout-row button {right:7px;top:22px;width:42px;height:42px}
+.line-price {position:absolute;left:105px;top:57px;background:white;padding:4px 10px 4px 0;font:500 15px Builder}
+#saveOptions {top:286px;left:14px;padding:7px 10px;background:white;font:500 12px Builder}
+#checkoutFoot {position:absolute;left:0;right:0;bottom:0;height:146px}
+#checkoutSaving {left:24px;top:7px;width:305px;height:34px}
+#checkoutFoot .savings-note {left:24px;bottom:140px}
+#checkoutBuy {left:24px;width:305px;bottom:24px;height:40px}
+#total:not(:empty) {position:absolute;left:24px;top:48px;right:24px;background:white;display:flex;justify-content:space-between;font:700 16px/28px Builder}
+#marketToast {position:absolute;left:366.5px;top:80px;width:400px;height:65.5px;z-index:8;pointer-events:none}
+#closet {position:absolute;inset:32px 0 25px auto;width:353px;background:white;padding:22px;z-index:9}
+#closet h2 {margin:0 0 32px;font-size:21px}
+#closetClose {position:absolute;right:20px;top:23px}
+#inventory button {display:block;margin:12px 0;width:100%;background:#eceef0;border-radius:8px;padding:12px;text-align:left;font-size:15px}
+button:focus-visible {outline:2px solid #335fff}
+.market-clock {position:absolute;left:0;top:0;width:66px;height:31px;pointer-events:none}
+#saveOptions[aria-expanded="false"] {color:transparent;background:transparent}
+.save-choice {position:absolute;top:327px;left:23px;font:500 13px Builder}
+#checkoutSaving:not(:empty){border:1px solid #dedee0;border-radius:7px;background:white;text-align:left;padding-left:11px;font:600 13px Builder}
+.funds-note{position:absolute;left:24px;bottom:60px;background:#fafafa;color:#913124;font:600 13px Builder}
+
+#marketToast {display:flex;align-items:center;gap:14px;box-sizing:border-box;padding:10px 13px;background:rgb(255 255 255 / 94%);border-radius:9px;color:#191a1d}
+#marketToast i {width:30px;height:30px;background:#191a1d;transform:rotate(14deg);flex:none;position:relative}
+#marketToast i::after {content:"";position:absolute;inset:37%;background:white}
+#marketToast strong {font:700 16px Builder}
+#marketToast small {display:block;font:500 12px Builder;margin-top:2px}

@@ -1,0 +1,1 @@
+const layout = {"panelHeight":1651,"rows":[{"amount":22500,"y":584},{"amount":10000,"y":644},{"amount":4500,"y":704},{"amount":3150,"y":764},{"amount":1700,"y":824},{"amount":1200,"y":884},{"amount":800,"y":944},{"amount":400,"y":1004},{"amount":80,"y":1064},{"amount":40,"y":1124}]};

@@ -1,0 +1,42 @@
+@font-face {
+  font-family: Builder;
+  font-weight: 600;
+  src: url(SemiBold.woff2) format("woff2");
+}
+.package .amount {
+  position: absolute;
+  left: 49.5px;
+  top: calc(50% + .5px);
+  transform: translateY(-50%);
+  display: block;
+  width: 130px;
+  height: 32px;
+  background: #131214;
+  color: #f6f5f7;
+  font: 600 24px/32px Builder, sans-serif;
+  white-space: nowrap;
+}
+.personal { display: flex; align-items: center; white-space: nowrap; color: #f6f5f7; }
+.personal b { display: block; font: inherit; }
+#shopWallet {
+  position: absolute;
+  right: 98px;
+  top: 46px;
+  box-sizing: content-box;
+  min-width: 20px;
+  height: 58px;
+  border: solid transparent;
+  border-width: 0 100px 0 47px;
+  border-image: url(wallet-frame.png) 0 200 0 94 fill stretch;
+  pointer-events: none;
+}
+#shopWallet .personal { height: 100%; padding: 4px 0 0 .5px; font: 700 27.3px/1 Builder, sans-serif; }
+#shopWallet .personal b { transform: scaleY(.88); }
+#shopWallet .personal img { display: none; }
+#avatarWallet {
+  left: auto; right: 28px; top: 88px;
+  width: auto; min-width: 61px; height: 44px; border-radius: 22px;
+  background: #131214; padding: 0 16px;
+}
+#avatarWallet .personal { justify-content: center; gap: 5px; font: 500 15px/1 Builder, sans-serif; }
+#avatarWallet .personal img { width: 15px; height: 15px; }
