@@ -64,6 +64,7 @@ function panel(view,title,description,hero){
   if(hero)$('hero').style.backgroundImage='url(media/'+hero+'.webp)';
   $('extra').replaceChildren();$('footer').replaceChildren();
   placePanel(page==='market'&&(view==='puzzle'||view==='reward'));
+  modal.querySelector('article').focus({preventScroll:true});
   modal.scrollTop=0;
 }
 function action(label,callback,primary=true){

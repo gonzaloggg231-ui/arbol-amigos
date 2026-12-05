@@ -56,6 +56,8 @@ button:disabled{cursor:default}
 dialog{font:inherit;color:inherit;border:0;padding:0;border-radius:16px;width:min(455px,94vw);max-height:94dvh;background:#fafafa;box-shadow:0 12px 55px #0003;overscroll-behavior:contain}
 dialog::backdrop{background:#13151b88}
 dialog article{position:relative}
+dialog article:focus{outline:none}
+#close{-webkit-tap-highlight-color:transparent}
 #close{position:absolute;z-index:2;right:14px;top:14px;width:32px;height:32px;background:#f7f7f9dc;font:500 23px/1 Builder}
 #hero{height:clamp(92px,22vh,196px);background:#eee center/cover}
 dialog[data-view="welcome"] #hero{background-color:#c9df93;background-size:auto 100%;background-repeat:no-repeat}
