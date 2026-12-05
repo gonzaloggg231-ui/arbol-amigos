@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <title>Plus Days · Puzzle</title>
+  <link rel="icon" href="media/icon.png"><link rel="apple-touch-icon" href="media/icon.png">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main id="ipad">
+  <section id="launch" aria-label="iPad"><button id="start" class="hit" aria-label="Open Roblox"></button></section>
+  <section id="home" hidden aria-label="Home">
+    <button class="hit tab" data-plus aria-label="Open Plus Days"></button>
+    <button class="hit me" data-page="market" aria-label="Me"></button>
+    <button class="hit wallet-link" data-page="shop" aria-label="View Robux balance"></button>
+  </section>
+  <section id="shop" hidden aria-label="Robux shop">
+    <div id="shop-scroll"><div id="plans"><button class="hit" data-plus aria-label="Explore Roblox Plus"></button></div>
+      <div id="packages"></div>
+      <button class="shop-challenge" data-plus>Plus Days puzzle <b>Earn 500 Robux ›</b></button>
+    </div>
+    <div class="shop-clock" aria-hidden="true"></div>
+    <button class="hit back" aria-label="Close shop"></button>
+    <div class="shop-balance"><img src="media/coin.webp" alt=""><b data-balance>33</b><span>⤴ Send</span></div>
+  </section>
+  <section id="market" hidden aria-label="Avatar Marketplace">
+    <div id="catalog"><button id="drops" data-plus aria-label="Explore Plus Days"></button>
+      <div id="catalog-items"><button id="emote" aria-label="Try Jamal Brazil Groove" aria-pressed="false"></button></div>
+    </div>
+    <img id="motion" src="media/idle.webp" alt="Avatar in a Christmas gaming room">
+    <button id="avatar-wallet" data-page="shop" aria-label="View Robux balance"><img src="media/coin.webp" alt=""><b data-balance>33</b></button>
+    <button class="hit home-link" data-page="home" aria-label="Home"></button>
+    <div id="actions" hidden><button id="buy-emote" class="primary">Buy</button></div>
+  </section>
+  <div id="notice" role="status" hidden></div>
+</main>
+<dialog id="modal" aria-labelledby="heading">
+  <article>
+    <button id="close" aria-label="Close">×</button>
+    <div id="hero" hidden></div>
+    <div class="body">
+      <h1 id="heading"></h1><p id="description"></p>
+      <div id="extra"></div>
+      <div id="footer"></div>
+    </div>
+  </article>
+</dialog>
+<script src="puzzle.js"></script><script src="app.js"></script>
+</body></html>
