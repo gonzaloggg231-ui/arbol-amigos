@@ -72,15 +72,15 @@ dialog[data-view="puzzle"] .piece{background:#363940;border:1px solid #494d57}
 dialog[data-view="puzzle"] .board{background:#191d25;outline:1px solid #ffffff25;grid-template-rows:repeat(2,minmax(0,1fr))}
 dialog[data-view="puzzle"] .board::before{opacity:.43;filter:saturate(.45)}
 dialog[data-view="puzzle"] .board.complete::before{opacity:1;filter:none}
-.board.complete>.slot{visibility:hidden}
+.board.complete>.slot{display:none}
 dialog[data-view="puzzle"] .slot{outline-color:#c5d3df65}
-.slot.lit svg{animation:drop-lit .62s ease-out}
+.slot.lit::after{content:"";position:absolute;inset:0;background:radial-gradient(ellipse,#a4f0ff66,transparent 74%);opacity:0;pointer-events:none;animation:drop-lit .62s ease-out}
 .board.complete::after{content:"";position:absolute;inset:0;z-index:3;pointer-events:none;border-radius:8px;background:linear-gradient(103deg,transparent 36%,#d6ffff66 48%,transparent 60%) 120% 0/350% 100%;animation:show-collection 1s ease-out forwards}
 .board.complete .placed path{stroke:transparent}
-@keyframes drop-lit{40%{filter:brightness(1.5)}}
+@keyframes drop-lit{40%{opacity:1}}
 @keyframes show-collection{from{background-position:115% 0}to{background-position:-12% 0}}
 dialog[data-view="reward"] #hero{background-color:#13161e;background-size:contain;background-repeat:no-repeat;height:clamp(120px,29dvh,240px)}
-@media(prefers-reduced-motion:reduce){.slot.lit svg{animation:none}.board.complete::after{display:none}}
+@media(prefers-reduced-motion:reduce){.slot.lit::after,.board.complete::after{display:none}}
 .puzzle-area{display:grid;grid-template-columns:2fr 1fr;gap:18px;align-items:center}
 .board{display:grid;grid-template-columns:repeat(3,1fr);aspect-ratio:3/2;position:relative;background:#f0f0f4;border-radius:8px;isolation:isolate}
 .board::before{content:"";position:absolute;inset:0;background:url(media/plus-drops.svg) center/100% 100%;opacity:.2;border-radius:8px;pointer-events:none}
