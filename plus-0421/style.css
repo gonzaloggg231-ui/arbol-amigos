@@ -134,7 +134,7 @@ dialog[data-view="buy"] #footer button{left:4%;bottom:6%;width:92%;height:16%;mi
 #modal[data-view="offer"] #close{top:12px;right:11px;width:38px;height:37px}
 #modal[data-view="offer"] #footer button{left:14px;right:14px;top:335px;min-height:0;height:34px}
 #modal[data-view="offer"] #footer::after{
-  content:"Your demo balance updates when you claim the reward.";
+  content:"Your balance updates when you claim the reward.";
   position:absolute;left:14px;right:10px;top:374px;height:33px;box-sizing:border-box;
   background:#f6f5f7;color:#575962;font:500 9px/13px Builder;padding-top:3px
 }

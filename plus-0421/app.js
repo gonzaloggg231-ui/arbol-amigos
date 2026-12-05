@@ -75,7 +75,7 @@ function action(label,callback,primary=true){
 function plus(){
   if(!active){
     panel('offer','Plus is free for Plus Days!','Customize your look, explore Plus benefits, and play the daily puzzle.');
-    $('extra').innerHTML='<ul class="benefits"><li>Customize themes, frames, and more</li><li>10% off items and avatars</li><li>Complete the Plus puzzle for 500 demo Robux</li></ul>';
+    $('extra').innerHTML='<ul class="benefits"><li>Customize themes, frames, and more</li><li>10% off items and avatars</li><li>Complete the Plus puzzle for 500 Robux</li></ul>';
     action('Try Plus for free',()=>{active=true;plus()});return;
   }
   panel('welcome','Your Plus Days starts here','Rebuild the three featured accessories in the Marketplace to unlock your reward.','welcome-portrait');
@@ -92,14 +92,16 @@ function puzzle(){
 }
 function reward(){
   if(!plusPuzzle.finished||!active){plus();return}
-  panel('reward',claimed?'Reward collected':'Collection complete!',claimed?'Your demo balance is '+balance+' Robux.':'All three accessories are in place. Your Plus Days reward is ready.');
+  panel('reward',claimed?'Reward collected':'Collection complete!',claimed?'Your balance is '+balance+' Robux.':'All three accessories are in place. Your Plus Days reward is ready.');
   $('hero').hidden=false;$('hero').style.backgroundImage='url(media/plus-drops.svg)';
   $('extra').innerHTML='<div class="gain"><img src="media/coin.webp" alt="">500 Robux</div>';
   if(claimed){action('Done',closeDialog);return}
   action('Claim 500 Robux',()=>{
     if(claimed||!active||!plusPuzzle.finished)return;
     claimed=true;balance+=500;wallet();$('drops').querySelector('span').textContent='Puzzle complete ✓';
-    $('drops').setAttribute('aria-label','View completed Plus Days puzzle');reward();toast('+500 Robux · Balance '+balance);
+    $('drops').setAttribute('aria-label','View completed Plus Days puzzle');
+    closeDialog();
+    toast('+500 Robux · Balance '+balance);
   });
 }
 document.querySelectorAll('[data-plus]').forEach(button=>{button.onclick=plus});
