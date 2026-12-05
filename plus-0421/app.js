@@ -102,12 +102,17 @@ function reward(){
   if(!plusPuzzle.finished||!active){plus();return}
   renderRewardPanel();
   if(claimed){action('Done',closeDialog);return}
-  action('Claim 500 Robux',()=>{
+  function claimReward(){
     if(claimed||!active||!plusPuzzle.finished)return;
     claimed=true;balance+=500;wallet();$('drops').querySelector('span').textContent='Puzzle complete ✓';
     $('drops').setAttribute('aria-label','View completed Plus Days puzzle');
     renderRewardPanel();
     receiptTimer=setTimeout(closeDialog,3500);
+  }
+  const claimButton=action('Claim 500 Robux',claimReward);
+  claimButton.addEventListener('pointerup',event=>{
+    if(event.pointerType!=='touch'||!event.isPrimary)return;
+    if(document.elementFromPoint(event.clientX,event.clientY)===claimButton)claimReward();
   });
 }
 document.querySelectorAll('[data-plus]').forEach(button=>{button.onclick=plus});
