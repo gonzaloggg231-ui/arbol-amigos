@@ -77,7 +77,7 @@ function plus(){
     $('extra').innerHTML='<ul class="benefits"><li>Customize themes, frames, and more</li><li>10% off items and avatars</li><li>Complete the Plus puzzle for 500 demo Robux</li></ul>';
     action('Try Plus for free',()=>{active=true;plus()});return;
   }
-  panel('welcome','Your Plus Days starts here','Rebuild the three featured accessories in the Marketplace to unlock your reward.','welcome-art');
+  panel('welcome','Your Plus Days starts here','Rebuild the three featured accessories in the Marketplace to unlock your reward.','welcome-portrait');
   $('extra').innerHTML='<div class="plus-reward"><img src="media/coin.webp" alt="">500 demo Robux</div>';
   if(claimed){$('description').textContent='You completed the puzzle and collected your reward.';action('Done',closeDialog)}
   else action(plusPuzzle.finished?'View reward':'Play puzzle',plusPuzzle.finished?reward:puzzle);

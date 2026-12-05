@@ -58,6 +58,8 @@ dialog::backdrop{background:#13151b88}
 dialog article{position:relative}
 #close{position:absolute;z-index:2;right:14px;top:14px;width:32px;height:32px;background:#f7f7f9dc;font:500 23px/1 Builder}
 #hero{height:clamp(92px,22vh,196px);background:#eee center/cover}
+dialog[data-view="welcome"] #hero{background-color:#c9df93;background-size:auto 100%;background-repeat:no-repeat}
+dialog[data-view="welcome"] #close{border-radius:50%;background:#d5e9a6}
 .body{padding:21px}
 h1{font-size:24px;line-height:1.12;letter-spacing:-.4px;margin:0 35px 8px 0}
 p{margin:0 0 15px;font-size:15px;color:#54555e;line-height:1.4}
@@ -95,9 +97,10 @@ dialog[data-view="reward"] #hero{background-color:#13161e;background-size:contai
 .ghost{position:fixed;pointer-events:none;z-index:9;transform:translate(-50%,-50%);filter:drop-shadow(0 2px 4px #1115)}
 #progress{margin:13px 0 0;color:#575861;font-size:13px;min-height:18px}
 .gain{display:flex;align-items:center;gap:8px;font-size:24px;font-weight:700}
-dialog[data-view="buy"]{width:min(452px,94vw);border-radius:14px}
-dialog[data-view="buy"] article{aspect-ratio:360/203;background:#f6f6f8 url(media/buy-panel.webp) center/cover}
-dialog[data-view="buy"] .body{padding:0}
+dialog[data-view="buy"]{width:min(452px,94vw);border-radius:14px;background:transparent;overflow:hidden}
+dialog[data-view="buy"] article{display:flow-root;aspect-ratio:960/541;background:url(media/buy-panel.webp) center/100% 100% no-repeat}
+dialog[data-view="buy"] .body{position:absolute;inset:0;padding:0}
+dialog[data-view="buy"] #footer{margin:0}
 dialog[data-view="buy"] :is(h1,#description){position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
 dialog[data-view="buy"] #close{top:4%;right:2%;width:11%;height:18%}
 dialog[data-view="buy"] :is(.saving,#footer button,#close){position:absolute;color:transparent;background:transparent}
