@@ -35,8 +35,8 @@ const plusPuzzle=(()=>{
   let cancelDrag=()=>{};
   function mount(host,onComplete){
     cancelDrag();
-    let chosen=null,drag=null;
-    host.innerHTML='<svg aria-hidden="true" width="0" height="0" style="position:absolute"><defs><pattern id="puzzleArt" patternUnits="userSpaceOnUse" width="300" height="200"><image href="media/picture.webp" width="300" height="200" preserveAspectRatio="none"/></pattern></defs></svg><div class="puzzle-area"><div class="board" aria-label="Puzzle board"></div><div class="tray" aria-label="Pieces"></div></div><p id="progress" role="status"></p>';
+    let chosen=null,drag=null,revealTimer;
+    host.innerHTML='<svg aria-hidden="true" width="0" height="0" style="position:absolute"><defs><pattern id="puzzleArt" patternUnits="userSpaceOnUse" width="300" height="200"><image href="media/plus-drops.svg" width="300" height="200" preserveAspectRatio="none"/></pattern></defs></svg><div class="puzzle-area"><div class="board" aria-label="Puzzle board"></div><div class="tray" aria-label="Pieces"></div></div><p id="progress" role="status"></p>';
     const board=host.querySelector('.board'),tray=host.querySelector('.tray'),progress=host.querySelector('#progress');
     const pieces=[],slots=[];
     const status=message=>{progress.textContent=solved.size+' / '+count+' pieces'+(message?' · '+message:'')};
@@ -52,7 +52,16 @@ const plusPuzzle=(()=>{
       pieces[id].classList.add('used');pieces[id].disabled=true;
       const slot=slots[id];slot.innerHTML=art(id);slot.classList.add('placed');slot.disabled=true;
       slot.setAttribute('aria-label','Piece placed');status();
-      if(solved.size===count){onComplete();return}
+      const otherHalf=(id+cols)%count;
+      if(solved.has(otherHalf)){
+        slot.classList.add('lit');slots[otherHalf].classList.add('lit');
+      }
+      if(solved.size===count){
+        board.classList.add('complete');
+        status('Collection complete!');
+        revealTimer=setTimeout(onComplete,matchMedia('(prefers-reduced-motion: reduce)').matches?150:1350);
+        return;
+      }
       tray.querySelector('button:not(:disabled)')?.focus({preventScroll:true});
     }
     for(let id=0;id<count;id++){
@@ -67,7 +76,7 @@ const plusPuzzle=(()=>{
       const old=drag;drag=null;old.ghost?.remove();
       if(old.button.hasPointerCapture(old.pointer))old.button.releasePointerCapture(old.pointer);
     }
-    cancelDrag=clear;
+    cancelDrag=()=>{clear();clearTimeout(revealTimer)};
     for(const id of order){
       const button=document.createElement('button');pieces[id]=button;
       button.className='piece';button.type='button';button.setAttribute('aria-label','Select piece '+(order.indexOf(id)+1));

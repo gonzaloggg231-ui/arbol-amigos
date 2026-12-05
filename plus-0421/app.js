@@ -44,28 +44,32 @@ function plus(){
     $('extra').innerHTML='<ul class="benefits"><li>Customize themes, frames, and more</li><li>10% off items and avatars</li><li>Complete the Plus puzzle for 500 demo Robux</li></ul>';
     action('Try Plus for free',()=>{active=true;plus()});return;
   }
-  panel('welcome','Your Plus Days starts here','Put the picture back together to unlock your reward.','welcome-art');
+  panel('welcome','Your Plus Days starts here','Rebuild the three featured accessories in the Marketplace to unlock your reward.','welcome-art');
   $('extra').innerHTML='<div class="plus-reward"><img src="media/coin.webp" alt="">500 demo Robux</div>';
   if(claimed){$('description').textContent='You completed the puzzle and collected your reward.';action('Done',closeDialog)}
   else action(plusPuzzle.finished?'View reward':'Play puzzle',plusPuzzle.finished?reward:puzzle);
 }
 function puzzle(){
   if(!active){plus();return}
+  show('market');$('catalog').scrollTop=0;
   if(plusPuzzle.finished){reward();return}
-  panel('puzzle','Plus Days puzzle','Drag each piece into place, or tap a piece and then its spot.');
+  panel('puzzle','Plus Days accessory puzzle','Match the two halves of each accessory. Drag a piece, or tap it and then its spot.');
   plusPuzzle.mount($('extra'),reward);
 }
 function reward(){
   if(!plusPuzzle.finished||!active){plus();return}
-  panel('reward',claimed?'Reward collected':'Puzzle complete!',claimed?'Your demo balance is '+balance+' Robux.':'You unlocked the Plus Days reward.','picture');
+  panel('reward',claimed?'Reward collected':'Collection complete!',claimed?'Your demo balance is '+balance+' Robux.':'All three accessories are in place. Your Plus Days reward is ready.');
+  $('hero').hidden=false;$('hero').style.backgroundImage='url(media/plus-drops.svg)';
   $('extra').innerHTML='<div class="gain"><img src="media/coin.webp" alt="">500 Robux</div>';
   if(claimed){action('Done',closeDialog);return}
   action('Claim 500 Robux',()=>{
     if(claimed||!active||!plusPuzzle.finished)return;
-    claimed=true;balance+=500;wallet();reward();toast('+500 Robux · Balance '+balance);
+    claimed=true;balance+=500;wallet();$('drops').querySelector('span').textContent='Puzzle complete ✓';
+    $('drops').setAttribute('aria-label','View completed Plus Days puzzle');reward();toast('+500 Robux · Balance '+balance);
   });
 }
 document.querySelectorAll('[data-plus]').forEach(button=>{button.onclick=plus});
+$('drops').onclick=puzzle;
 document.querySelectorAll('[data-page]').forEach(button=>{button.onclick=()=>show(button.dataset.page)});
 document.querySelector('.back').onclick=()=>show(previous);
 function renderEmote(){

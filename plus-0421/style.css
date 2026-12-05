@@ -22,6 +22,9 @@ button:disabled{cursor:default}
 #market{background-image:url(media/market.webp)}
 #catalog{position:absolute;left:48px;top:96px;width:481px;height:443px;overflow:auto;overscroll-behavior:contain;scrollbar-width:none;background:#fff}
 #drops{display:block;width:100%;height:308px;background:white url(media/drop.webp) center/100% 100%;border-radius:0}
+#drops{position:relative}
+#drops span{position:absolute;right:23px;top:19px;display:inline-flex;align-items:center;gap:8px;padding:5px 10px;border-radius:14px;color:#202126;background:#f2f2f5;font:600 11px Builder}
+#drops b{font:700 16px/10px Builder}
 #catalog-items{position:relative;height:381px;background:white url(media/items.webp) center/100% 100%}
 #emote{position:absolute;left:10px;top:40px;width:110px;height:109px;background:transparent}
 #emote[aria-pressed=true]{border:1.5px solid #202024}
@@ -62,10 +65,25 @@ p{margin:0 0 15px;font-size:15px;color:#54555e;line-height:1.4}
 .benefits{list-style:none;padding:0;margin:0;font-size:14px}.benefits li{padding:5px 0}
 .plus-reward{display:flex;align-items:center;gap:7px;background:#ededf1;border-radius:8px;padding:10px 12px;font-weight:600}
 .plus-reward img,.gain img{width:18px;mix-blend-mode:multiply}
-dialog[data-view="puzzle"]{width:min(660px,95vw)}
+dialog[data-view="puzzle"]{width:min(720px,95vw);color:#f4f4f8;background:#202227}
+dialog[data-view="puzzle"] #description,dialog[data-view="puzzle"] #progress{color:#c9cbd3}
+dialog[data-view="puzzle"] #close{background:#393b42;color:#fafaff}
+dialog[data-view="puzzle"] .piece{background:#363940;border:1px solid #494d57}
+dialog[data-view="puzzle"] .board{background:#191d25;outline:1px solid #ffffff25;grid-template-rows:repeat(2,minmax(0,1fr))}
+dialog[data-view="puzzle"] .board::before{opacity:.43;filter:saturate(.45)}
+dialog[data-view="puzzle"] .board.complete::before{opacity:1;filter:none}
+.board.complete>.slot{visibility:hidden}
+dialog[data-view="puzzle"] .slot{outline-color:#c5d3df65}
+.slot.lit svg{animation:drop-lit .62s ease-out}
+.board.complete::after{content:"";position:absolute;inset:0;z-index:3;pointer-events:none;border-radius:8px;background:linear-gradient(103deg,transparent 36%,#d6ffff66 48%,transparent 60%) 120% 0/350% 100%;animation:show-collection 1s ease-out forwards}
+.board.complete .placed path{stroke:transparent}
+@keyframes drop-lit{40%{filter:brightness(1.5)}}
+@keyframes show-collection{from{background-position:115% 0}to{background-position:-12% 0}}
+dialog[data-view="reward"] #hero{background-color:#13161e;background-size:contain;background-repeat:no-repeat;height:clamp(120px,29dvh,240px)}
+@media(prefers-reduced-motion:reduce){.slot.lit svg{animation:none}.board.complete::after{display:none}}
 .puzzle-area{display:grid;grid-template-columns:2fr 1fr;gap:18px;align-items:center}
 .board{display:grid;grid-template-columns:repeat(3,1fr);aspect-ratio:3/2;position:relative;background:#f0f0f4;border-radius:8px;isolation:isolate}
-.board::before{content:"";position:absolute;inset:0;background:url(media/picture.webp) center/100% 100%;opacity:.2;border-radius:8px;pointer-events:none}
+.board::before{content:"";position:absolute;inset:0;background:url(media/plus-drops.svg) center/100% 100%;opacity:.2;border-radius:8px;pointer-events:none}
 .slot{border-radius:0;min-width:0;position:relative;background:transparent;outline:1px dashed #898a994a;outline-offset:-1px;display:grid;place-items:center;font-size:13px;color:#575964}
 .slot svg{position:absolute;inset:-18%;width:136%;height:136%;pointer-events:none;overflow:visible}
 .slot.placed{z-index:1;pointer-events:none;outline:0}
