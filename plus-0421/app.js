@@ -3,6 +3,7 @@ const $=id=>document.getElementById(id);
 const pages=['launch','home','shop','market'],modal=$('modal');
 let page='launch',previous='home',active=false,claimed=false,owned=false,trying=false,balance=33;
 let noticeTimer=0;
+let receiptTimer=0;
 const mobileDock=matchMedia('(max-width:600px) and (orientation:portrait)');
 function resize(){
   const scale=Math.min(innerWidth/850,innerHeight/558);
@@ -35,6 +36,7 @@ function undock(){
   document.body.classList.remove('mobile-puzzle');
 }
 function closeDialog(){
+  clearTimeout(receiptTimer);
   plusPuzzle.close();if(modal.open)modal.close();
   if(modal.classList.contains('docked')){undock();$('drops').focus({preventScroll:true})}
 }
@@ -58,6 +60,7 @@ document.addEventListener('keydown',e=>{
   if(e.key==='Escape'&&modal.open&&modal.classList.contains('docked')){e.preventDefault();closeDialog()}
 });
 function panel(view,title,description,hero){
+  clearTimeout(receiptTimer);
   plusPuzzle.close();modal.dataset.view=view;
   $('heading').textContent=title;$('description').textContent=description;
   $('description').hidden=!description;$('hero').hidden=!hero;
@@ -90,18 +93,21 @@ function puzzle(){
   panel('puzzle','Plus Days accessory puzzle','Drag each piece into place, or tap a piece and its spot.');
   plusPuzzle.mount($('extra'),reward);
 }
-function reward(){
-  if(!plusPuzzle.finished||!active){plus();return}
+function renderRewardPanel(){
   panel('reward',claimed?'Reward collected':'Collection complete!',claimed?'Your balance is '+balance+' Robux.':'All three accessories are in place. Your Plus Days reward is ready.');
   $('hero').hidden=false;$('hero').style.backgroundImage='url(media/plus-drops.svg)';
   $('extra').innerHTML='<div class="gain"><img src="media/coin.webp" alt="">500 Robux</div>';
+}
+function reward(){
+  if(!plusPuzzle.finished||!active){plus();return}
+  renderRewardPanel();
   if(claimed){action('Done',closeDialog);return}
   action('Claim 500 Robux',()=>{
     if(claimed||!active||!plusPuzzle.finished)return;
     claimed=true;balance+=500;wallet();$('drops').querySelector('span').textContent='Puzzle complete ✓';
     $('drops').setAttribute('aria-label','View completed Plus Days puzzle');
-    closeDialog();
-    toast('+500 Robux · Balance '+balance);
+    renderRewardPanel();
+    receiptTimer=setTimeout(closeDialog,3500);
   });
 }
 document.querySelectorAll('[data-plus]').forEach(button=>{button.onclick=plus});
